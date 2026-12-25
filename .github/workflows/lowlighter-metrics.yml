@@ -1,5 +1,7 @@
 name: Lowlighter GitHub Metrics
 on:
+  schedule:
+    - cron: '17 3 * * *'
   workflow_dispatch:
   push:
     branches: [main]
@@ -24,12 +26,15 @@ jobs:
       - name: Render public profile metrics
         uses: lowlighter/metrics@65836723097537a54cd8eb90f61839426b4266b6 # v3.34
         with:
-          token: ${{ secrets.METRICS_TOKEN || github.token }}
+          token: ${{ github.token }}
           committer_token: ${{ github.token }}
           user: stasstv
           filename: github-metrics-lowlighter.svg
           committer_branch: main
           committer_message: 'chore: update profile metrics'
+          output_condition: data-changed
+          config_output: svg
+          config_base64: 'yes'
           template: classic
           base: header, activity, community, repositories
           repositories_affiliations: owner
