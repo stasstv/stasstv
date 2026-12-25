@@ -1,0 +1,47 @@
+name: Update public profile metrics
+
+on:
+  schedule:
+    - cron: '17 3 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/metrics.yml'
+      - 'scripts/generate_metrics.py'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: profile-metrics
+  cancel-in-progress: false
+
+jobs:
+  render:
+    if: github.repository == 'stasstv/stasstv' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout profile repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          fetch-depth: 1
+      - name: Render only public data
+        run: python3 scripts/generate_metrics.py
+      - name: Publish only when metrics change
+        shell: bash
+        run: |
+          set -euo pipefail
+          if git diff --quiet -- github-metrics.svg; then
+            echo 'Metrics unchanged; no commit needed.'
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- github-metrics.svg
+          git commit -m 'chore: refresh public GitHub metrics'
+          git push origin HEAD:main
