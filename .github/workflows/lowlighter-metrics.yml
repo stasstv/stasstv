@@ -1,0 +1,46 @@
+name: Lowlighter GitHub Metrics
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/lowlighter-metrics.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: lowlighter-metrics
+  cancel-in-progress: false
+
+jobs:
+  metrics:
+    if: github.repository == 'stasstv/stasstv' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    permissions:
+      contents: write
+    steps:
+      - name: Render public profile metrics
+        uses: lowlighter/metrics@65836723097537a54cd8eb90f61839426b4266b6 # v3.34
+        with:
+          token: ${{ secrets.METRICS_TOKEN || github.token }}
+          committer_token: ${{ github.token }}
+          user: stasstv
+          filename: github-metrics-lowlighter.svg
+          committer_branch: main
+          committer_message: 'chore: update profile metrics'
+          template: classic
+          base: header, activity, community, repositories
+          repositories_affiliations: owner
+          repositories_forks: 'no'
+          repositories_skipped: stasstv/stasstv
+          plugin_languages: 'yes'
+          plugin_languages_indepth: 'no'
+          plugin_languages_details: percentage
+          plugin_isocalendar: 'yes'
+          plugin_isocalendar_duration: half-year
+          config_timezone: UTC
+          plugins_errors_fatal: 'yes'
+          verify: 'yes'
+          use_prebuilt_image: 'yes'
