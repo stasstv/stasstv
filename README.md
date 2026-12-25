@@ -1,16 +1,15 @@
-## Hi there 👋
+# Stas | DevOps Engineer & Forward Deployed Engineer
 
-<!--
-**stasstv/stasstv** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.
+I build reliable infrastructure and bridge software engineering with real-world systems, combining automation, operational resilience and AI-assisted development.
 
-Here are some ideas to get you started:
+## Engineering focus
 
-- 🔭 I’m currently working on ...
-- 🌱 I’m currently learning ...
-- 👯 I’m looking to collaborate on ...
-- 🤔 I’m looking for help with ...
-- 💬 Ask me about ...
-- 📫 How to reach me: ...
-- 😄 Pronouns: ...
-- ⚡ Fun fact: ...
--->
+- **DevOps & Infrastructure:** Linux, networking, Nginx, Bash, Python
+- **Infrastructure as Code & CI/CD:** Terraform, Ansible, automated delivery
+- **Cloud-native Engineering:** Docker, Kubernetes
+- **Reliability & Security:** PostgreSQL, high availability, observability, incident response
+- **AI Engineering:** AI agents, MCP, Spec-Driven Development
+- **Industrial Engineering:** metrology, industrial automation, controllers and measurement systems
+- **Reverse Engineering:** software and hardware analysis
+
+*Engineering reliable systems, from infrastructure to real-world applications.*
