@@ -4,10 +4,11 @@ I build reliable infrastructure and bridge software engineering with real-world 
 
 ## Engineering focus
 
-- **DevOps & Infrastructure:** Linux, networking, Nginx, Bash, Python
+- **DevOps & Infrastructure:** Linux, networking, Nginx, Bash, Python, Go (Golang)
 - **Infrastructure as Code & CI/CD:** Terraform, Ansible, automated delivery
 - **Cloud-native Engineering:** Docker, Kubernetes
-- **Reliability & Security:** PostgreSQL, high availability, observability, incident response
+- **High Availability & Databases:** PostgreSQL, Patroni, Pacemaker + Corosync, HA clusters
+- **Reliability & Security:** observability, incident response, infrastructure hardening
 - **AI Engineering:** AI agents, MCP, Spec-Driven Development
 - **Industrial Engineering:** metrology, industrial automation, controllers and measurement systems
 - **Reverse Engineering:** software and hardware analysis
