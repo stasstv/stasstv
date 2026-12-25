@@ -13,3 +13,9 @@ I build reliable infrastructure and bridge software engineering with real-world 
 - **Reverse Engineering:** software and hardware analysis
 
 *Engineering reliable systems, from infrastructure to real-world applications.*
+
+## GitHub metrics
+
+![Public GitHub metrics: account overview, repository languages and public code activity](./github-metrics.svg)
+
+*Public data only; private repositories and private contributions are excluded.*
